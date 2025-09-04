@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria Interativa: Redes Privadas 4G/5G</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Corporate Tech -->
+    <!-- Application Structure Plan: A tab-based single-page application structure was chosen to transform the linear course curriculum into a user-driven, interactive experience. This allows entrepreneurs to explore topics non-linearly based on their immediate interests (e.g., technology, market, business plan). The structure consists of five main sections: 'Visão Geral' (for a high-level introduction), 'Tecnologia' (for a technical deep-dive), 'Mercado' (for ecosystem players), 'Plano de Negócios' (for strategy and implementation), and 'Mentoria' (for program details). This approach enhances usability by breaking down complex information into manageable, thematic chunks, facilitating better comprehension and engagement compared to a long, scrolling page. Key interactions include tab navigation, interactive diagrams, content toggles, and filterable lists. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Course modules. Goal: Organize. Method: Tab-based navigation. Interaction: Click to switch content sections. Justification: Provides a clear, high-level structure for the entire application. Method: JS DOM manipulation.
+        - Report Info: 4G vs. 5G features. Goal: Compare. Method: Interactive buttons and a dynamic content pane. Interaction: Click a button to display the respective technology's features. Justification: Allows for direct, side-by-side comparison which is more effective than reading separate descriptions. Method: JS DOM manipulation.
+        - Report Info: Network Architecture (RAN, Core, UE). Goal: Organize/Inform. Method: Diagram built with HTML/CSS (Flexbox/Grid). Interaction: Clicking on a component highlights it and displays detailed information in a separate pane. Justification: Makes a complex technical architecture tangible and explorable. Method: JS event listeners.
+        - Report Info: On-Premise vs. Cloud Core. Goal: Compare. Method: Radar Chart. Interaction: Tooltips on hover. Justification: A radar chart effectively compares multiple qualitative factors (cost, control, scalability) between two options in a single view. Library: Chart.js.
+        - Report Info: Manufacturers list. Goal: Organize. Method: Filterable list of logos/cards. Interaction: Filter buttons to show 'Global' vs. 'Specialized' vendors. Justification: Helps users quickly find the type of partners they are interested in. Method: JS filtering.
+        - Report Info: Implementation Process. Goal: Organize. Method: Interactive vertical stepper/timeline built with HTML/CSS. Interaction: Clicking a step reveals its detailed description. Justification: Visually communicates a multi-step process effectively. Method: JS toggling classes. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 500px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link.active { border-color: #2563EB; color: #2563EB; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .component-box { cursor: pointer; transition: all 0.2s ease-in-out; border: 2px solid transparent; }
+        .component-box.selected { border-color: #2563EB; background-color: #DBEAFE; }
+        .step { cursor: pointer; transition: all 0.3s ease; }
+        .step.active .step-circle { background-color: #2563EB; color: white; }
+        .step.active .step-title { color: #2563EB; font-weight: 700; }
+        .step-line { width: 2px; background-color: #E5E7EB; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Curso de Mentoria: Redes Privadas 4G/5G</h1>
+            <p class="mt-4 text-lg text-gray-600">Do Zero ao Mercado: Um Guia Interativo para Empreendedores</p>
+        </header>
+
+        <nav class="mb-10 border-b border-gray-200">
+            <ul class="flex flex-wrap -mb-px justify-center text-sm font-medium text-center text-gray-500">
+                <li class="mr-2"><a href="#" class="nav-link inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 active" data-target="visao-geral">Visão Geral</a></li>
+                <li class="mr-2"><a href="#" class="nav-link inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300" data-target="tecnologia">Tecnologia</a></li>
+                <li class="mr-2"><a href="#" class="nav-link inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300" data-target="mercado">Mercado</a></li>
+                <li class="mr-2"><a href="#" class="nav-link inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300" data-target="plano-negocios">Plano de Negócios</a></li>
+                <li><a href="#" class="nav-link inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300" data-target="mentoria">Mentoria</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="visao-geral" class="content-section active">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-2">O Futuro da Conectividade é Privado</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">Esta seção oferece uma introdução ao universo das redes privadas, destacando por que elas representam uma revolução para a indústria e quais setores estão na vanguarda dessa transformação. Explore os benefícios e descubra as oportunidades que aguardam seu negócio.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2 lg:col-span-1">
+                        <h3 class="text-xl font-semibold mb-3">O que são Redes Privadas?</h3>
+                        <p class="text-gray-600">São redes móveis (4G ou 5G) dedicadas a uma única empresa ou local, oferecendo total controle, segurança aprimorada e desempenho otimizado. Diferente das redes públicas das operadoras, elas são customizadas para atender necessidades específicas de negócio, como automação industrial, monitoramento em tempo real e comunicação crítica.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-4 text-center">Principais Oportunidades por Setor</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                            <div class="p-4 bg-gray-100 rounded-lg">
+                                <span class="text-3xl">🏭</span>
+                                <p class="font-semibold mt-2">Indústria 4.0</p>
+                            </div>
+                            <div class="p-4 bg-gray-100 rounded-lg">
+                                <span class="text-3xl">⛏️</span>
+                                <p class="font-semibold mt-2">Mineração</p>
+                            </div>
+                            <div class="p-4 bg-gray-100 rounded-lg">
+                                <span class="text-3xl">🚢</span>
+                                <p class="font-semibold mt-2">Portos</p>
+                            </div>
+                            <div class="p-4 bg-gray-100 rounded-lg">
+                                <span class="text-3xl">✈️</span>
+                                <p class="font-semibold mt-2">Aeroportos</p>
+                            </div>
+                            <div class="p-4 bg-gray-100 rounded-lg">
+                                <span class="text-3xl">🌱</span>
+                                <p class="font-semibold mt-2">Agricultura</p>
+                            </div>
+                            <div class="p-4 bg-gray-100 rounded-lg">
+                                <span class="text-3xl">🏥</span>
+                                <p class="font-semibold mt-2">Saúde</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tecnologia" class="content-section">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-2">A Arquitetura da Conectividade</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">Navegue pelos componentes que formam uma rede privada. Esta seção desmistifica a tecnologia, comparando 4G e 5G e detalhando a estrutura de uma rede, do rádio ao núcleo (Core). Interaja com o diagrama para entender o papel de cada peça.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8 items-start">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 text-center">4G (LTE) vs. 5G (NR)</h3>
+                        <div class="flex justify-center mb-4">
+                            <button id="btn4g" class="tech-btn bg-blue-600 text-white py-2 px-6 rounded-l-lg">4G LTE</button>
+                            <button id="btn5g" class="tech-btn bg-gray-200 text-gray-700 py-2 px-6 rounded-r-lg">5G NR</button>
+                        </div>
+                        <div id="tech-details" class="p-4 bg-gray-50 rounded-lg min-h-[150px]"></div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 text-center">Modelo de Implantação: Core</h3>
+                        <div class="chart-container">
+                            <canvas id="coreDeploymentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Anatomia de uma Rede Móvel Privada</h3>
+                    <div class="grid md:grid-cols-3 gap-4 items-center text-center">
+                        <div id="comp-ue" class="component-box p-4 bg-gray-100 rounded-lg">
+                           <span class="text-4xl">📱</span>
+                           <h4 class="font-bold mt-2">Dispositivos (UE)</h4>
+                           <p class="text-sm text-gray-500">O ponto de acesso do usuário.</p>
+                        </div>
+                        <div class="flex justify-center items-center text-gray-400 font-mono text-2xl">&lt;---&gt;</div>
+                        <div id="comp-ran" class="component-box p-4 bg-gray-100 rounded-lg">
+                           <span class="text-4xl">📡</span>
+                           <h4 class="font-bold mt-2">Rede de Acesso (RAN)</h4>
+                           <p class="text-sm text-gray-500">As antenas e rádios.</p>
+                        </div>
+                         <div class="hidden md:block"></div>
+                         <div class="flex justify-center items-center text-gray-400 font-mono text-2xl transform rotate-90 md:rotate-0">&lt;---&gt;</div>
+                         <div id="comp-core" class="component-box p-4 bg-gray-100 rounded-lg">
+                           <span class="text-4xl">🧠</span>
+                           <h4 class="font-bold mt-2">Núcleo da Rede (Core)</h4>
+                           <p class="text-sm text-gray-500">O cérebro da operação.</p>
+                        </div>
+                    </div>
+                    <div id="component-details" class="mt-6 p-4 bg-blue-50 rounded-lg min-h-[100px] border border-blue-200">
+                        <p class="text-center text-gray-500">Clique em um componente acima para ver os detalhes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mercado" class="content-section">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-2">Ecossistema e Principais Players</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">O sucesso de um projeto de rede privada depende das parcerias certas. Conheça os fabricantes de equipamentos, o papel crucial dos integradores e outros atores que compõem este mercado dinâmico, desde gigantes globais a fornecedores de nicho.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-4">Fabricantes de Equipamentos (RAN e Core)</h3>
+                    <div class="flex justify-center mb-6">
+                        <button class="vendor-filter-btn bg-blue-600 text-white py-2 px-4 rounded-l-lg" data-filter="all">Todos</button>
+                        <button class="vendor-filter-btn bg-gray-200 text-gray-700 py-2 px-4" data-filter="global">Players Globais</button>
+                        <button class="vendor-filter-btn bg-gray-200 text-gray-700 py-2 px-4 rounded-r-lg" data-filter="specialized">Especializados</button>
+                    </div>
+                    <div id="vendor-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
+                    </div>
+                </div>
+                 <div class="mt-8 bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Atores Chave do Ecossistema</h3>
+                    <div class="flex flex-col md:flex-row justify-around items-center space-y-4 md:space-y-0 md:space-x-4">
+                        <div class="text-center p-4 rounded-lg bg-gray-100 w-full md:w-auto">
+                            <p class="text-2xl">🤝</p>
+                            <p class="font-semibold">Integradores</p>
+                            <p class="text-xs text-gray-500">Implementam a solução</p>
+                        </div>
+                        <div class="text-gray-400 font-bold text-2xl">&rarr;</div>
+                        <div class="text-center p-4 rounded-lg bg-green-100 w-full md:w-auto">
+                            <p class="text-2xl">🏢</p>
+                            <p class="font-semibold">Empresa Cliente</p>
+                            <p class="text-xs text-gray-500">Utiliza a rede</p>
+                        </div>
+                        <div class="text-gray-400 font-bold text-2xl">&larr;</div>
+                         <div class="text-center p-4 rounded-lg bg-gray-100 w-full md:w-auto">
+                            <p class="text-2xl">📡</p>
+                            <p class="font-semibold">Operadoras</p>
+                            <p class="text-xs text-gray-500">Fornecem espectro/parceria</p>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-red-100 w-full md:w-auto mt-4 md:mt-0">
+                            <p class="text-2xl">📜</p>
+                            <p class="font-semibold">Reguladores (Anatel)</p>
+                            <p class="text-xs text-gray-500">Definem as regras</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="plano-negocios" class="content-section">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-2">Da Estratégia à Execução</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">Entender a tecnologia é apenas o começo. Esta seção aborda o lado do negócio: como monetizar sua solução, os passos para uma implantação bem-sucedida e os desafios que você encontrará no caminho. Use o guia interativo para visualizar a jornada completa.</p>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 text-center">Modelos de Negócio</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <h4 class="font-bold">Venda de Equipamentos</h4>
+                                <p class="text-sm text-gray-600">Foco na comercialização de hardware (RAN, Core) e software.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <h4 class="font-bold">Serviço Gerenciado (Managed Service)</h4>
+                                <p class="text-sm text-gray-600">Modelo de assinatura onde você opera e mantém a rede para o cliente.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <h4 class="font-bold">Modelo Híbrido</h4>
+                                <p class="text-sm text-gray-600">Combina a venda inicial com um contrato de serviço e suporte contínuo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-4 text-center">Processo de Implantação de A a Z</h3>
+                        <div id="implementation-steps" class="relative">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mentoria" class="content-section">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-2">Sua Jornada Acompanhada</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">O conhecimento técnico e de mercado é potencializado com orientação individual. Veja como a mentoria personalizada irá acelerar seu desenvolvimento, transformando teoria em um plano de ação concreto e customizado para o seu negócio.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-4">Sessões Individuais 1-1</h3>
+                        <ul class="space-y-3 list-disc list-inside text-gray-700">
+                            <li>Análise do seu perfil e potencial de mercado.</li>
+                            <li>Definição do nicho de atuação e proposta de valor.</li>
+                            <li>Desenvolvimento de um plano de negócio e parcerias.</li>
+                            <li>Roteiro para sua primeira venda e implantação.</li>
+                            <li>Feedback e ajustes contínuos no plano de ação.</li>
+                        </ul>
+                    </div>
+                     <div class="bg-white p-8 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-4">Recursos Adicionais</h3>
+                        <ul class="space-y-3 list-disc list-inside text-gray-700">
+                             <li>Comunidade exclusiva para networking.</li>
+                             <li>Materiais de apoio (templates, estudos de caso).</li>
+                             <li>Palestras com especialistas convidados do mercado.</li>
+                             <li>Desenvolvimento de um projeto prático final.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const contentSections = document.querySelectorAll('.content-section');
+
+    const techData = {
+        '4g': {
+            title: '4G (LTE): Confiabilidade e Maturidade',
+            points: [
+                '<strong>Confiabilidade:</strong> Tecnologia testada e amplamente disponível.',
+                '<strong>Cobertura:</strong> Excelente para grandes áreas e aplicações que não exigem latência ultra baixa.',
+                '<strong>Custo-Benefício:</strong> Ecossistema maduro com custos de hardware mais acessíveis.',
+                '<strong>Ideal para:</strong> Vídeo monitoramento, comunicação por voz (VoLTE) e conectividade de máquinas (IoT).'
+            ]
+        },
+        '5g': {
+            title: '5G (NR): Velocidade, Baixa Latência e Densidade',
+            points: [
+                '<strong>Alta Velocidade (eMBB):</strong> Download e upload de dados massivos em segundos.',
+                '<strong>Baixa Latência (URLLC):</strong> Resposta quase instantânea, crucial para automação e robótica.',
+                '<strong>Alta Densidade (mMTC):</strong> Suporte a milhões de dispositivos conectados por km².',
+                '<strong>Ideal para:</strong> Veículos autônomos, realidade aumentada, cirurgias remotas e automação industrial crítica.'
+            ]
+        }
+    };
+
+    const componentDetailsData = {
+        'ue': {
+            title: 'Dispositivos de Usuário (User Equipment)',
+            description: 'Qualquer dispositivo que se conecta à rede. São a ponta da lança da sua solução.',
+            items: ['Modems e Roteadores Industriais', 'Smartphones e Tablets robustos', 'Módulos M2M/IoT', 'Câmeras de Segurança', 'Sensores de automação']
+        },
+        'ran': {
+            title: 'Rede de Acesso de Rádio (Radio Access Network)',
+            description: 'Responsável pela comunicação via rádio com os dispositivos.',
+            items: ['<strong>eNodeB (4G) / gNodeB (5G):</strong> As estações rádio base que transmitem o sinal.', '<strong>Antenas:</strong> Essenciais para direcionar e otimizar a cobertura do sinal.']
+        },
+        'core': {
+            title: 'Núcleo da Rede (Core)',
+            description: 'O cérebro que gerencia toda a rede, desde a autenticação de usuários até o roteamento de dados.',
+            items: ['<strong>Core 4G:</strong> Componentes como MME, SGW, PGW, HSS.', '<strong>Core 5G:</strong> Arquitetura baseada em serviços com AMF, SMF, UPF, AUSF.']
+        }
+    };
+    
+    const vendors = [
+        { name: 'Ericsson', type: 'global', logo: '🌐' },
+        { name: 'Nokia', type: 'global', logo: '🌐' },
+        { name: 'Huawei', type: 'global', logo: '🌐' },
+        { name: 'Samsung', type: 'global', logo: '🌐' },
+        { name: 'JMA Wireless', type: 'specialized', logo: '🔧' },
+        { name: 'Airspan', type: 'specialized', logo: '🔧' },
+        { name: 'Baicells', type: 'specialized', logo: '🔧' },
+        { name: 'Druid Software', type: 'specialized', logo: '🔧' },
+        { name: 'Mavenir', type: 'specialized', logo: '🔧' },
+        { name: 'Celona', type: 'specialized', logo: '🔧' },
+    ];
+    
+    const implementationStepsData = [
+        { title: 'Análise e Design', description: 'Avaliação do local, estudo de viabilidade e definição de requisitos técnicos e de negócio.' },
+        { title: 'Planejamento de Frequências', description: 'Uso de ferramentas de simulação para garantir a melhor cobertura e evitar interferências.' },
+        { title: 'Instalação e Configuração', description: 'Posicionamento físico de antenas e rádios, e configuração do Core da rede.' },
+        { title: 'Otimização e Manutenção', description: 'Ajustes finos na rede para garantir performance e qualidade, além de um plano de manutenção contínua.' },
+    ];
+
+    function setupNavigation() {
+        navLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-target');
+
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetId) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+    }
+
+    function updateTechDetails(tech) {
+        const data = techData[tech];
+        const detailsDiv = document.getElementById('tech-details');
+        let content = `<h4 class="font-bold mb-2">${data.title}</h4><ul class="list-disc list-inside space-y-1 text-sm text-gray-700">`;
+        data.points.forEach(point => {
+            content += `<li>${point}</li>`;
+        });
+        content += '</ul>';
+        detailsDiv.innerHTML = content;
+        
+        const btn4g = document.getElementById('btn4g');
+        const btn5g = document.getElementById('btn5g');
+
+        if (tech === '4g') {
+            btn4g.classList.replace('bg-gray-200', 'bg-blue-600');
+            btn4g.classList.replace('text-gray-700', 'text-white');
+            btn5g.classList.replace('bg-blue-600', 'bg-gray-200');
+            btn5g.classList.replace('text-white', 'text-gray-700');
+        } else {
+            btn5g.classList.replace('bg-gray-200', 'bg-blue-600');
+            btn5g.classList.replace('text-gray-700', 'text-white');
+            btn4g.classList.replace('bg-blue-600', 'bg-gray-200');
+            btn4g.classList.replace('text-white', 'text-gray-700');
+        }
+    }
+    
+    function setupTechToggle() {
+        document.getElementById('btn4g').addEventListener('click', () => updateTechDetails('4g'));
+        document.getElementById('btn5g').addEventListener('click', () => updateTechDetails('5g'));
+        updateTechDetails('4g'); 
+    }
+
+    function createCoreDeploymentChart() {
+        const ctx = document.getElementById('coreDeploymentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Custo Inicial', 'Controle', 'Escalabilidade', 'Manutenção', 'Segurança Física'],
+                datasets: [{
+                    label: 'Core On-Premise (Local)',
+                    data: [3, 5, 3, 2, 5],
+                    fill: true,
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    borderColor: 'rgb(59, 130, 246)',
+                    pointBackgroundColor: 'rgb(59, 130, 246)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(59, 130, 246)'
+                }, {
+                    label: 'Core as a Service (Nuvem)',
+                    data: [5, 3, 5, 5, 3],
+                    fill: true,
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgb(255, 99, 132)',
+                    pointBackgroundColor: 'rgb(255, 99, 132)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(255, 99, 132)'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { display: false },
+                        suggestedMin: 0,
+                        suggestedMax: 5,
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                         callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += ['Baixo', 'Médio-Baixo', 'Médio', 'Médio-Alto', 'Alto'][context.raw - 1];
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    function updateComponentDetails(componentKey) {
+        const data = componentDetailsData[componentKey];
+        const detailsDiv = document.getElementById('component-details');
+        let content = `<h4 class="font-bold text-blue-800">${data.title}</h4>
+                       <p class="text-sm text-gray-600 mb-2">${data.description}</p>
+                       <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">`;
+        data.items.forEach(item => {
+            content += `<li>${item}</li>`;
+        });
+        content += '</ul>';
+        detailsDiv.innerHTML = content;
+
+        document.querySelectorAll('.component-box').forEach(box => box.classList.remove('selected'));
+        document.getElementById(`comp-${componentKey}`).classList.add('selected');
+    }
+
+    function setupComponentDiagram() {
+        document.querySelectorAll('.component-box').forEach(box => {
+            box.addEventListener('click', () => {
+                const componentKey = box.id.split('-')[1];
+                updateComponentDetails(componentKey);
+            });
+        });
+    }
+    
+    function renderVendors(filter = 'all') {
+        const vendorList = document.getElementById('vendor-list');
+        vendorList.innerHTML = '';
+        const filteredVendors = vendors.filter(v => filter === 'all' || v.type === filter);
+        
+        filteredVendors.forEach(vendor => {
+            const vendorEl = document.createElement('div');
+            vendorEl.className = 'flex flex-col items-center justify-center p-4 bg-gray-50 rounded-lg border';
+            vendorEl.innerHTML = `
+                <span class="text-3xl">${vendor.logo}</span>
+                <p class="font-medium mt-2 text-sm">${vendor.name}</p>
+            `;
+            vendorList.appendChild(vendorEl);
+        });
+    }
+
+    function setupVendorFilters() {
+        const filterBtns = document.querySelectorAll('.vendor-filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white');
+                    b.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                btn.classList.add('bg-blue-600', 'text-white');
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                renderVendors(btn.dataset.filter);
+            });
+        });
+        renderVendors();
+    }
+    
+    function setupImplementationSteps() {
+        const container = document.getElementById('implementation-steps');
+        implementationStepsData.forEach((step, index) => {
+            const isLast = index === implementationStepsData.length - 1;
+            const stepEl = document.createElement('div');
+            stepEl.className = `step flex items-start ${index === 0 ? 'active' : ''}`;
+            stepEl.innerHTML = `
+                <div class="flex flex-col items-center mr-4">
+                    <div class="step-circle w-8 h-8 rounded-full flex items-center justify-center font-bold ${index === 0 ? 'bg-blue-600 text-white' : 'bg-gray-200'}">${index + 1}</div>
+                    ${!isLast ? '<div class="step-line h-16 bg-gray-300"></div>' : ''}
+                </div>
+                <div>
+                    <h4 class="step-title font-semibold ${index === 0 ? 'text-blue-600 font-bold' : ''}">${step.title}</h4>
+                    <p class="step-description text-sm text-gray-600 ${index === 0 ? 'block' : 'hidden'}">${step.description}</p>
+                </div>
+            `;
+            container.appendChild(stepEl);
+        });
+        
+        container.querySelectorAll('.step').forEach(stepEl => {
+            stepEl.addEventListener('click', () => {
+                container.querySelectorAll('.step').forEach(s => {
+                    s.classList.remove('active');
+                    s.querySelector('.step-circle').classList.remove('bg-blue-600', 'text-white');
+                    s.querySelector('.step-circle').classList.add('bg-gray-200');
+                    s.querySelector('.step-title').classList.remove('text-blue-600', 'font-bold');
+                    s.querySelector('.step-description').classList.add('hidden');
+                });
+                stepEl.classList.add('active');
+                stepEl.querySelector('.step-description').classList.remove('hidden');
+            });
+        });
+    }
+
+    function init() {
+        setupNavigation();
+        setupTechToggle();
+        createCoreDeploymentChart();
+        setupComponentDiagram();
+        setupVendorFilters();
+        setupImplementationSteps();
+    }
+
+    init();
+});
+</script>
+
+</body>
+</html>
